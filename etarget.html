@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+            font-size: 30px;
+        }
+        #darkgreen{
+            background-color: darkgreen;
+        }
+        #darkblue{
+            background-color: darkblue;
+        }
+        #darkred{
+            background-color: darkred;
+        }
+        #darkorange{
+            background-color: orange;
+        }
+        #yellow{
+            background-color: yellow;
+        }
+        #coral{
+            background-color: lightcoral;
+        }
+        .btn{
+            height: 200px;
+            width: 150px;
+        }
+        #colors{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+        }
+        #reset{
+            font-size: 25px;
+            padding: 10px;
+            border-radius: 20px;
+            border: 2px black solid;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1>Welcome to the Color Page!</h1>
+    <div id="colors">
+        <div id="yellow" class="btn"></div>
+        <div id="darkorange" class="btn"></div>
+        <div id="darkred" class="btn"></div>
+        <div id="darkgreen" class="btn"></div>
+        <div id="darkblue" class="btn"></div>
+        <div id="coral" class="btn"></div>
+    </div>
+    <h1>Please select a color to be applied to the background!</h1>
+    <button id="reset">Reset</button>
+
+    <script>
+        const btn=document.querySelectorAll('.btn');
+        const body=document.querySelector('body');
+        const h1=document.querySelectorAll('h1');
+        const reset=document.getElementById("reset");
+
+        btn.forEach(function(color){
+            color.addEventListener("click", function(e){
+               if(e.target.id==="yellow"){
+                body.style.backgroundColor="yellow"
+            h1.style.color="black"
+               }
+               if(e.target.id==="darkorange"){
+                body.style.backgroundColor="orange"
+            h1.style.color="black"
+               }
+               if(e.target.id==="darkred"){
+                body.style.backgroundColor="darkred"
+            h1.style.color="black"
+               }
+               if(e.target.id==="darkgreen"){
+                body.style.backgroundColor="darkgreen"
+            h1.style.color="black"
+               }
+               if(e.target.id==="darkblue"){
+                body.style.backgroundColor="darkblue"
+            h1.style.color="black"
+               }
+               if(e.target.id==="coral"){
+                body.style.backgroundColor="lightcoral"
+            h1.style.color="black"
+               }
+            })
+        })
+
+        reset.addEventListener("click", function(){
+            body.style.backgroundColor="white";
+            h1.style.color="black"
+        })
+
+        h1.forEach(function(heading){
+            heading.addEventListener("click", function(){
+                body.style.backgroundColor="black"
+                heading.style.color="white"
+            })
+        })
+    </script>
+</body>
+</html>

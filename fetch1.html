@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img{
+            display: none;
+        }
+        button{
+            border: none;
+            padding: 15px;
+            margin-left: 10px;
+            border-radius: 15px;
+
+        }
+        body{
+            background: #000;
+        }
+        h1{
+            font-size: 30px;
+            color: white;
+            margin-left: 10px;
+        }
+        input{
+            border: none;
+            padding: 15px;
+            margin-left: 10px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pokemon</h1>
+    <input type="text" id="search" placeholder="Enter a pokemon name">
+    <button onclick="fetchpokemon()">Search</button>
+    <br><br>
+    <img src="" alt="Pokemon Sprite" id="image">
+    <h1 id="order">No.:</h1>
+    <h1 id="wt">Weight:</h1>
+
+    <script>
+        async function fetchpokemon() {
+            try {
+                const search = document.getElementById("search").value.toLowerCase().trim();
+                
+                if(!search){
+                    alert("PLease enter a pokemon name!!");
+                    return;
+                }
+
+                const result= await fetch(`https://pokeapi.co/api/v2/pokemon/${search}`);
+
+                if(!result.ok){
+                    throw new Error("Pokemon Not Found!!")
+                }
+
+                const data= await result.json();
+
+                const pokemonimage=data.sprites.front_default;
+                const im= document.getElementById("image")
+
+                im.src = pokemonimage;
+                im.style.display="block";
+                im.style.height="200px"
+                im.style.width="200px"
+
+                const order=document.getElementById("order")
+                order.textContent=`No.:${data.order}`;
+
+                const wt=document.getElementById("wt")
+                wt.textContent=`Weight:${data.weight}`;
+
+            } 
+
+            catch (error) {
+                console.error(error)
+            }
+        }
+    </script>
+</body>
+</html>

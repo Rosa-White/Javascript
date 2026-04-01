@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #000;
+            display: flex;
+            justify-content: center;
+        }
+        #mydiv{
+            margin-top: 20px;
+            background: #ffffff;
+            border-radius: 20px;
+            height: 500px;
+            width: 300px;
+            align-items: center;
+            align-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        img{
+            height: 250px;
+            width: 250px;
+            border-radius: 20px;
+        }
+        h1{
+            color: #000;
+            font-size: 30px;
+            margin-bottom: 0%;
+        }
+        #op{
+            color: red;
+            font-size: 30px;
+            margin-bottom: 0%;
+            margin-top: 20px;
+        }
+        #btn{
+            margin-top: 15px;
+            background-color:blue;
+            border: #000 solid 3px;
+            color: white;
+            border-radius: 15px;
+            font-size: 20px;
+            padding: 10px;
+        }
+        /* #cc{
+            position: absolute;
+            height: 50px;
+            width: 50px;
+            background-color: rgb(122, 122, 122);
+            transition: all ease-in 0.02ms;
+            border-radius: 50%;
+        } */
+    </style>
+</head>
+<body>
+    <div id="mydiv">
+        <img src="https://i.pinimg.com/736x/2a/7d/4c/2a7d4c4bc1381a476b8b8a85885ac392.jpg">
+        <h1>Angel Priya</h1>
+        <h4 id="op">Strangers</h4>
+        <button id="btn">Add Friend</button>
+        <div id="cc"></div>
+    </div>
+
+        <script>
+        const btn=document.getElementById("btn");
+        const op=document.getElementById("op");
+        const cc=document.getElementById("cc");
+        const mydiv=document.getElementById("mydiv");
+        let i=0;
+        
+        btn.addEventListener("click",function(){
+            if(i===0){
+            op.textContent="Friends";
+            op.style.color="green";
+            btn.textContent="Remove";
+            btn.style.backgroundColor="red";
+            i=1;
+        }
+        else{
+            op.textContent="Strangers";
+            op.style.color="Red";
+            btn.textContent="Add Friend";
+            btn.style.backgroundColor="blue";
+            i=0;
+        }
+        })
+
+        // mydiv.addEventListener("mousemouse", function(detail){
+        //     cc.style.left=detail.clientX + "px";
+        //     cc.style.top=detail.clientY + "px";
+        // })
+        
+    </script>
+</body>
+</html>

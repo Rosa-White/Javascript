@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(#002261, #005bf8);
+            color: white;
+            text-align: center;
+        }
+        
+        #box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            max-width: 300px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 20px;
+            margin-top: 5px;
+        }
+        
+        .temp {
+            font-size: 30px;
+            margin-top: 20px;
+        }
+        
+        #loading {
+            font-size: 30px;
+            color: #ddd;
+        }
+    </style>
+    
+</head>
+<body>
+    <div id="box">
+        <p id="loading">Fetching Data...</p>
+    </div>
+    
+    <script>
+
+        const box=document.getElementById("box");
+        const API_KEY = "37ca8f0a03b727070178ab3685649127";
+
+        async function getweather(lat,lon) {
+            const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`
+            const res = await fetch(url);
+            const data = await res.json();
+            console.log(data);
+            display(data);
+        }
+
+        function display(data){
+            if (data.cod !== 200){
+                box.innerHTML="Unable to fetch data!!"
+                return;
+            }
+
+            const city = data.name;
+            const temp = Math.round(data.main.temp);
+            const des = data.weather[0].description;
+            const icon = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+
+            box.innerHTML=`
+            <h1>${city}</h1>
+            <img src="${icon}" alt="Weather Icon"/>
+            <p class="temp">${temp}</p>
+            <p>${des.charAt(0).toUpperCase() + des.slice(1)}</p>
+            <p>Humidity: ${data.main.humidity}%</p>
+            <p>Wind: ${data.wind.speed} m/s</p>`
+        }
+
+        function getLocation(){
+            if (navigator.geolocation){
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        console.log(lat);
+
+                        const lon = position.coords.longitude;
+                        console.log(lon);
+
+                        getweather(lat,lon);
+                    },
+                    (error) => {
+                        box.innerHTML = '<p>Location access denied. Please enable GPS!</p>'
+                    }
+                )
+            }
+            else {
+                box.innerHTML='<p>Geolocation not supported by your browser</p>'
+            }
+        }
+        getLocation()
+
+    </script>
+
+</body>
+</html>

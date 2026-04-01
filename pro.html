@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            height: 100vh;
+            width: 100vw;
+            margin-left: 0px;
+            margin-right: 0px;
+            background-color: whitesmoke;
+        }
+        #container{
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            flex-wrap: wrap;
+        }
+        .box{
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-color: white;
+            font-size: 20px;
+            height: 400px;
+            width: 300px;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        h1{
+            text-align: center;
+            font-size: 30px;
+        }
+        p{
+            margin-left: 15px;
+        }
+        .box img {
+            width: 250px;
+            height: 200px;
+            border-radius: 8px;
+            border: 2px black solid;
+        }
+    </style>
+</head>
+<body>
+    <h1>Available Jobs</h1>
+    <div id="container"></div>
+
+    <script>
+        const jobs = [
+            { 
+                id: 1, 
+                companyName: "Google", 
+                logo:"https://media.wired.com/photos/5926ffe47034dc5f91bed4e8/3:2/w_2560%2Cc_limit/google-logo.jpg",
+                role: "Frontend Developer", 
+                payment: "₹12 LPA" 
+            },
+            { 
+                id: 2, 
+                companyName: "Amazon", 
+                logo: "https://pngimg.com/d/amazon_PNG12.png",
+                role: "Backend Developer", 
+                payment: "₹14 LPA" 
+            },
+            { 
+                id: 3, 
+                companyName: "Microsoft", 
+                logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDiQXGMUd-boRykgZmJXW-MG1JD2x8GHwIyw&s",
+                role: "Full Stack Developer", 
+                payment: "₹15 LPA" 
+            },
+            { 
+                id: 4, 
+                companyName: "Flipkart", 
+                logo: "https://www.pebblecart.com/cdn/shop/files/flipkar.png?v=1670224717&width=350",
+                role: "React Developer", 
+                payment: "₹10 LPA" 
+            },
+            { 
+                id: 5, 
+                companyName: "TCS", 
+                logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdUIhQCTegyuo6ZuTmrG8m2Qt73AXaVN9z2w&s",
+                role: "Software Engineer", 
+                payment: "₹6 LPA" 
+            },
+            { 
+                id: 6, 
+                companyName: "Infosys", 
+                logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOGcQ0lodAxH3S-Zlt_y1m2gqCYSbioHPW3Q&s",
+                role: "Java Developer", 
+                payment: "₹7 LPA" 
+            },
+            { 
+                id: 7, 
+                companyName: "Wipro", 
+                logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPfzTy8SasJLRoQpZgj7I_MrwiHDiNJfY6xg&s",
+                role: "UI Developer", 
+                payment: "₹6.5 LPA" 
+            },
+            { 
+                id: 8, 
+                companyName: "Zomato", 
+                logo: "https://cdn.brandfetch.io/idEql8nEWn/w/2048/h/2048/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B",
+                role: "Frontend Engineer", 
+                payment: "₹11 LPA" 
+            },
+            { 
+                id: 9, 
+                companyName: "Swiggy", 
+                logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0wQaCqfNqSSf5ivSTfLQPx0FbMEBzYQt0bg&s",
+                role: "Backend Engineer", 
+                payment: "₹12 LPA" 
+            },
+            { 
+                id: 10, 
+                companyName: "Paytm", 
+                logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJHlcl8eG_xFtoR_0utZ_OZN3t0kaMx9tqcA&s",
+                role: "Full Stack Engineer", 
+                payment: "₹13 LPA" 
+            },
+            { 
+                id: 11, 
+                companyName: "Razorpay", 
+                logo: "https://razorpay.com/newsroom-content/uploads/2020/12/output-onlinepngtools-1-1.png",
+                role: "Software Developer", 
+                payment: "₹16 LPA" 
+            },
+            { 
+                id: 12, 
+                companyName: "Adobe", 
+                logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQduXJREqBe_A7tkWoD48jL35xRpT_WaxP_tQ&s",
+                role: "Frontend Developer", 
+                payment: "₹18 LPA" 
+            },
+            { 
+                id: 13, 
+                companyName: "Meta", 
+                logo: "https://img.freepik.com/premium-vector/meta-company-logo_265339-667.jpg?semt=ais_hybrid&w=740&q=80",
+                role: "React Developer", 
+                payment: "₹25 LPA" 
+            },
+            { 
+                id: 14, 
+                companyName: "Netflix", 
+                logo: "https://images.ctfassets.net/y2ske730sjqp/5QQ9SVIdc1tmkqrtFnG9U1/de758bba0f65dcc1c6bc1f31f161003d/BrandAssets_Logos_02-NSymbol.jpg?w=940",
+                role: "UI Engineer", 
+                payment: "₹28 LPA" 
+            },
+            { 
+                id: 15, 
+                companyName: "Uber", 
+                logo: "https://cdn.mos.cms.futurecdn.net/5ij5qdSHFzJ2piPRuoTL5F.jpg",
+                role: "Backend Developer", 
+                payment: "₹20 LPA" 
+            },
+            { 
+                id: 16, 
+                companyName: "Ola", 
+                logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRkNkaoKLpXEIMhqHsl9fGLTeiNKG0I1W3Pg&s",
+                role: "Software Engineer", 
+                payment: "₹9 LPA" 
+            },
+            { 
+                id: 17, 
+                companyName: "Byju's", 
+                logo: "https://cdn1.byjus.com/byjusweb/img/e-waste/Byjus_logo.svg",
+                role: "Frontend Developer", 
+                payment: "₹8 LPA" 
+            },
+            { 
+                id: 18, 
+                companyName: "Meesho", 
+                logo: "https://images.moneycontrol.com/static-mcnews/2023/06/Meesho-682x435.jpg?impolicy=website&width=1600&height=900",
+                role: "Full Stack Developer", 
+                payment: "₹14 LPA" 
+            },
+            { 
+                id: 19, 
+                companyName: "CRED", 
+                logo: "https://web-images.credcdn.in/v2/_next/assets/images/landing/desktop/footer-logo.png",
+                role: "React Developer", 
+                payment: "₹17 LPA" 
+            },
+            { 
+                id: 20, 
+                companyName: "PhonePe", 
+                logo: "data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJMYXllcl8yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHg9IjAiIHk9IjAiIHZpZXdCb3g9IjAgMCAxMzIgNDgiIHhtbDpzcGFjZT0icHJlc2VydmUiPjxzdHlsZT4uc3Qwe2ZpbGw6IzVmMjU5Zn08L3N0eWxlPjxjaXJjbGUgdHJhbnNmb3JtPSJyb3RhdGUoLTc2LjcxNCAxNy44NyAyNC4wMDEpIiBjbGFzcz0ic3QwIiBjeD0iMTcuOSIgY3k9IjI0IiByPSIxNy45Ii8+PHBhdGggY2xhc3M9InN0MCIgZD0iTTkwLjUgMzQuMnYtNi41YzAtMS42LS42LTIuNC0yLjEtMi40LS42IDAtMS4zLjEtMS43LjJWMzVjMCAuMy0uMy42LS42LjZoLTIuM2MtLjMgMC0uNi0uMy0uNi0uNlYyMy45YzAtLjQuMy0uNy42LS44IDEuNS0uNSAzLS44IDQuNi0uOCAzLjYgMCA1LjYgMS45IDUuNiA1LjR2Ny40YzAgLjMtLjMuNi0uNi42SDkyYy0uOSAwLTEuNS0uNy0xLjUtMS41em05LTMuOWwtLjEuOWMwIDEuMi44IDEuOSAyLjEgMS45IDEgMCAxLjktLjMgMi45LS44LjEgMCAuMi0uMS4zLS4xLjIgMCAuMy4xLjQuMi4xLjEuMy40LjMuNC4yLjMuNC43LjQgMSAwIC41LS4zIDEtLjcgMS4yLTEuMS42LTIuNC45LTMuOC45LTEuNiAwLTIuOS0uNC0zLjktMS4yLTEtLjktMS42LTIuMS0xLjYtMy42di0zLjljMC0zLjEgMi01IDUuNC01IDMuMyAwIDUuMiAxLjggNS4yIDV2Mi40YzAgLjMtLjMuNi0uNi42aC02LjN6bS0uMS0yLjJIMTAzLjJ2LTFjMC0xLjItLjctMi0xLjktMnMtMS45LjctMS45IDJ2MXptMjUuNSAyLjJsLS4xLjljMCAxLjIuOCAxLjkgMi4xIDEuOSAxIDAgMS45LS4zIDIuOS0uOC4xIDAgLjItLjEuMy0uMS4yIDAgLjMuMS40LjIuMS4xLjMuNC4zLjQuMi4zLjQuNy40IDEgMCAuNS0uMyAxLS43IDEuMi0xLjEuNi0yLjQuOS0zLjguOS0xLjYgMC0yLjktLjQtMy45LTEuMi0xLS45LTEuNi0yLjEtMS42LTMuNnYtMy45YzAtMy4xIDItNSA1LjQtNSAzLjMgMCA1LjIgMS44IDUuMiA1djIuNGMwIC4zLS4zLjYtLjYuNmgtNi4zem0tLjEtMi4ySDEyOC42di0xYzAtMS4yLS43LTItMS45LTJzLTEuOS43LTEuOSAydjF6TTY2IDM1LjdoMS40Yy4zIDAgLjYtLjMuNi0uNnYtNy40YzAtMy40LTEuOC01LjQtNC44LTUuNC0uOSAwLTEuOS4yLTIuNS40VjE5YzAtLjgtLjctMS41LTEuNS0xLjVoLTEuNGMtLjMgMC0uNi4zLS42LjZ2MTdjMCAuMy4zLjYuNi42aDIuM2MuMyAwIC42LS4zLjYtLjZ2LTkuNGMuNS0uMiAxLjItLjMgMS43LS4zIDEuNSAwIDIuMS43IDIuMSAyLjR2Ni41Yy4xLjcuNyAxLjQgMS41IDEuNHptMTUuMS04LjRWMzFjMCAzLjEtMi4xIDUtNS42IDUtMy40IDAtNS42LTEuOS01LjYtNXYtMy43YzAtMy4xIDIuMS01IDUuNi01IDMuNSAwIDUuNiAxLjkgNS42IDV6bS0zLjUgMGMwLTEuMi0uNy0yLTItMnMtMiAuNy0yIDJWMzFjMCAxLjIuNyAxLjkgMiAxLjlzMi0uNyAyLTEuOXYtMy43em0tMjIuMy0xLjdjMCAzLjItMi40IDUuNC01LjYgNS40LS44IDAtMS41LS4xLTIuMi0uNHY0LjVjMCAuMy0uMy42LS42LjZoLTIuM2MtLjMgMC0uNi0uMy0uNi0uNlYxOS4yYzAtLjQuMy0uNy42LS44IDEuNS0uNSAzLS44IDQuNi0uOCAzLjYgMCA2LjEgMi4yIDYuMSA1LjZ2Mi40ek01MS43IDIzYzAtMS42LTEuMS0yLjQtMi42LTIuNC0uOSAwLTEuNS4zLTEuNS4zdjYuNmMuNi4zLjkuNCAxLjYuNCAxLjUgMCAyLjYtLjkgMi42LTIuNFYyM3ptNjguMiAyLjZjMCAzLjItMi40IDUuNC01LjYgNS40LS44IDAtMS41LS4xLTIuMi0uNHY0LjVjMCAuMy0uMy42LS42LjZoLTIuM2MtLjMgMC0uNi0uMy0uNi0uNlYxOS4yYzAtLjQuMy0uNy42LS44IDEuNS0uNSAzLS44IDQuNi0uOCAzLjYgMCA2LjEgMi4yIDYuMSA1LjZ2Mi40em0tMy42LTIuNmMwLTEuNi0xLjEtMi40LTIuNi0yLjQtLjkgMC0xLjUuMy0xLjUuM3Y2LjZjLjYuMy45LjQgMS42LjQgMS41IDAgMi42LS45IDIuNi0yLjRWMjN6Ii8+PHBhdGggZD0iTTI2IDE5LjNjMC0uNy0uNi0xLjMtMS4zLTEuM2gtMi40bC01LjUtNi4zYy0uNS0uNi0xLjMtLjgtMi4xLS42bC0xLjkuNmMtLjMuMS0uNC41LS4yLjdsNiA1LjdIOS41Yy0uMyAwLS41LjItLjUuNXYxYzAgLjcuNiAxLjMgMS4zIDEuM2gxLjR2NC44YzAgMy42IDEuOSA1LjcgNS4xIDUuNyAxIDAgMS44LS4xIDIuOC0uNXYzLjJjMCAuOS43IDEuNiAxLjYgMS42aDEuNGMuMyAwIC42LS4zLjYtLjZWMjAuOGgyLjNjLjMgMCAuNS0uMi41LS41di0xem0tNi40IDguNmMtLjYuMy0xLjQuNC0yIC40LTEuNiAwLTIuNC0uOC0yLjQtMi42di00LjhoNC40djd6IiBmaWxsPSIjZmZmIi8+PC9zdmc+",
+                role: "Backend Engineer", 
+                payment: "₹15 LPA" 
+            }
+        ];
+
+        const container = document.getElementById("container");
+
+        jobs.forEach(element => {
+            container.innerHTML+=`
+            <div class="box">
+                <h1>${element.companyName}</h1>
+                <img src=${element.logo}/>
+                <p>Role = ${element.role}</p>
+                <p>Payment = ${element.payment}</p>
+            </div>`
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         body {
+            background: linear-gradient(to right, #74a8eb, #cd9fe6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+        }
+
+        #box{
+            text-align: center;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+            /* font-family: Rye; */
+            font-size: 30px;
+        }
+
+        #btn{
+            padding: 20px;
+            font-size: 20px;
+            border-radius: 20px;
+            background-color: #ff63d8;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        #btn:hover {
+            opacity: 0.95;
+            transform: scale(1.05);
+        }
+
+        #btn:active {
+            opacity: 0.5;
+            background-color: blue;
+        }
+
+        #img{
+            margin-top: 15px;
+            width: 300px;
+            border-radius: 15px;
+            border-width: fit-content;
+            border: none;
+        }
+    </style>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Dancing+Script:wght@400..700&family=Faster+One&family=Meow+Script&family=Mystery+Quest&family=Nosifer&family=Playwrite+NZ+Basic:wght@100..400&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Rye&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Tapestry&display=swap" rel="stylesheet"> -->
+</head>
+<body>
+    <div id="box">
+        <h1>Dogs</h1>
+        <button id="btn">Click Me!</button>
+        <br><br><br>
+        <img id="img">
+    </div>
+    <script>
+        const btn = document.getElementById("btn")
+        const img = document.getElementById("img");
+        btn.addEventListener("click", function(){
+
+            img.style.border="black solid 5px";
+
+            fetch("https://dog.ceo/api/breeds/image/random").then(value => value.json())
+            .then((data) => {img.src = data.message});
+            
+        })
+    </script>
+</body>
+</html>

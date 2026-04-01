@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img{
+            height: 400px;
+            width: 400px;
+            position: relative;
+            margin: 50px;
+            border: 5px hidden black;
+        }
+        #mydiv{
+            background-color: black;
+            height: 100vh;
+            width: 100vw;
+            align-items: center;
+        }
+        #circle{
+            position: absolute;
+            color: darkblue;
+            font-size: 30px;
+            border-radius: 50%;
+            transition: 0.02s ease-in;
+        }
+        body{
+            margin: 0;
+            height: 100vh;
+            width: 100vw;
+        }
+    </style>
+</head>
+<body>
+    <div id="mydiv">
+        <img id="ig1" src="https://i0.wp.com/picjumbo.com/wp-content/uploads/beautiful-nature-mountain-scenery-with-flowers-free-photo.jpg?w=600&quality=80">
+        <!-- <img id="ig2" src="https://depositphotos-blog.s3.eu-west-1.amazonaws.com/uploads/2017/07/Soothing-nature-backgrounds-2.jpg"> -->
+        <div id="circle"></div>
+    </div>
+
+    <script>
+        const ig1=document.getElementById("ig1")
+        const ig2=document.getElementById("ig2")
+        const circle=document.getElementById("circle");
+
+        function ig (detail){
+            circle.textContent="See More";
+            circle.style.left=detail.clientX +"px";
+            circle.style.top=detail.clientY +"px";
+        }
+
+        ig1.addEventListener("mousemove", ig);
+        // ig2.addEventListener("mousemove", ig);
+
+    </script>
+</body>
+</html>

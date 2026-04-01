@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            margin: 0;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+        #mydiv{
+            background-color: black;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        #circle{
+            position: absolute;
+            background-color: white;
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            transition: 0.02s ease-in;
+            mix-blend-mode: difference;
+        }
+        h1{
+            font-size: 150px;
+            color: white;
+            font-family: Nosifer;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Meow+Script&family=Mystery+Quest&family=Nosifer&family=Playwrite+NZ+Basic:wght@100..400&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Tapestry&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div id="mydiv">
+    <div id="circle"></div>
+    <h1>Welcome!!</h1>
+    </div>
+
+    <script>
+        const mydiv=document.getElementById("mydiv");
+        const circle=document.getElementById("circle");
+
+        mydiv.addEventListener("mousemove", function(detail){
+            circle.style.left=detail.clientX +"px";
+            circle.style.top=detail.clientY +"px";
+        })
+    </script>
+</body>
+</html>

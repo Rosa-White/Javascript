@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0%;
+            display: flex;
+            justify-content: center;
+        }
+        #box{
+            border: 2px black solid;
+            width: fit-content;
+            padding: 50px;
+            height: fit-content;
+            margin-top: 100px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="box">
+        
+    <h1>Age Calculator</h1>
+    <input type="number" id="year" placeholder="Enter Your Birth Year">
+    <br><br>
+    <button onclick="Calc()">Calculate</button>
+    <h1 id="result"></h1>
+    </div>
+
+    <script>
+        function Calc(){
+            const year=parseInt(document.getElementById("year").value);
+            const result=document.getElementById("result");
+            const cy=2026;
+            const age= cy-year;
+            
+            if(isNaN(year) || year<0){
+                result.textContent="Please Enter a Valid year!"
+                return;
+            }
+            else if(age<0){
+                result.textContent="Birth year can't be a future year!"
+                return;
+            }
+            else{ 
+                result.textContent=`Your are ${age} years old`;
+            }
+        }
+    </script>
+</body>
+</html>

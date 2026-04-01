@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: black;
+            text-align: center;
+        }
+        #bulb{
+            align-items: center;
+            color: white;
+            font-size: 200px;
+            display: block;
+        }
+        #btn{
+            font-size: 20px;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: white;
+            border-radius: 15px;
+            border: black 2px solid;
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"/>
+</head>
+<body>
+    <div>
+        <i class="ri-lightbulb-fill" id="bulb"></i>
+        <button id="btn">OFF</button>
+    </div>
+
+        <script>
+            const bulb=document.getElementById("bulb");
+            const btn=document.getElementById("btn");
+            let i=0;
+            btn.addEventListener("click", function(){
+                if(i===0){
+                    btn.textContent="ON";
+                    bulb.style.color="yellow";
+                    i=1;
+                }
+                else{
+                    btn.textContent="OFF";
+                    bulb.style.color="white";
+                    i=0;
+                }
+            })
+        </script>
+</body>
+</html>

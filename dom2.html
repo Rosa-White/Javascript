@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0%;
+            align-items: center;
+            text-align: center;
+            background-color: black;
+            color: white;
+            font-size: 30px;
+            margin: 20px;
+        }
+        button{
+            padding: 10px;
+            font-size: 20px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+   <h1>BMI Calculator</h1>
+   <form>
+    <label>Height in cm</label>
+    <input type="text" id="height">
+
+    <br><br>
+
+    <label>Weight</label>
+    <input type="text" id="weight">
+    
+    <br><br>
+
+    <button type="submit">Calculate</button>
+   </form>
+   <p class="result"></p>
+
+
+   <script>
+    const form=document.querySelector("form")
+
+    form.addEventListener('submit', function(e){
+        e.preventDefault();
+        
+        const result=document.querySelector('.result');
+        const height=parseInt(document.getElementById("height").value);
+        const weight=parseInt(document.getElementById("weight").value);
+
+        if(height<0 || isNaN(height)){
+            result.innerHTML=`Please Enter a Valid ${height}`
+        }
+        else if(weight<0 || isNaN(weight)){
+            result.innerHTML=`Please Enter a valid ${weight}`
+        }
+        else{
+            const bmi=(weight/((height * height) / 10000)).toFixed(2);
+            result.innerHTML= `<span> ${bmi} </span>`;
+        }
+    })
+
+    
+
+   </script>
+</body>
+</html>

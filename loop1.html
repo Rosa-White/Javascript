@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<script>
+    const mina=0;
+    const maxa=1000;
+    const answer= Math.floor(Math.random() * maxa + mina);
+    console.log(answer);
+
+    let attempt=0;
+    let guess=0;
+    let run=false;
+
+    while(!run) {
+        guess= window.prompt(`Enter a number between ${mina} - ${maxa}`);
+        guess=Number(guess);
+        attempt++;
+
+        if(isNaN(guess)){
+            window.alert("Please Enter a Number!!");
+        }
+        else if(guess<mina || guess>maxa || guess==""){
+            window.alert("Please Enter a Valid Number!!");
+        }
+        else{
+            if(guess<answer){
+                window.alert("Too Low! Try Again!!");
+            }
+            else if(guess>answer){
+                window.alert("Too High! Try Again!!");
+            }
+            else{
+                window.alert(`Correct!! The answer is ${answer}. You took ${attempt} attempts to guess it.`);
+                run=false;
+            }
+        }
+    }
+</script>
+</body>
+
+</html>

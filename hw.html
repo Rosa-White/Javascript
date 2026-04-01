@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #cc{
+            display: none;
+            height: 400px;
+            width: 300px;
+            border: black 5px solid;
+            align-content: center;
+            align-items: center;
+            margin-top: 50px;
+            background: rgb(255, 255, 187);
+        }
+        img{
+            height: 150px;
+            width: 150px;
+            border-radius: 50%;
+            border: 5px black solid;
+        }
+        body{
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #btn{
+            margin-left: 10px;
+            font-size: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <button id="btn">Profile</button>
+    <div id="cc">
+        <img src="https://i.pinimg.com/736x/2a/7d/4c/2a7d4c4bc1381a476b8b8a85885ac392.jpg">
+        <p style="margin-left: 20px; margin-right: 20px;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur, vero perspiciatis velit ab fugiat quam,
+             voluptate harum facilis tempora voluptatibus et. Hic eos voluptatum eligendi fugit repellat distinctio esse id.</p>
+    </div>
+
+    <script>
+        const btn=document.getElementById("btn");
+        const cc=document.getElementById("cc");
+        btn.addEventListener("click", function(){
+            if(cc.style.display==="none"){
+                cc.style.display="block"
+            }
+            else{
+                cc.style.display="none"
+            }
+        })
+    </script>
+</body>
+</html>
